@@ -173,8 +173,8 @@ and look for:
 - the constants themselves.
 
 Feeds the
-[rtl_433 decoder](https://github.com/andy778/rtl_433/blob/master/src/devices/alutech_at_4n.c)'s
-`-R 321:<m0>,<m1>,<m2>,<m3>,<m4>,<m5>` option.
+[rtl_433 decoder](https://github.com/andy778/rtl_433/blob/feat-alutech-at-4n/src/devices/alutech_at_4n.c)'s
+`-R 322:<m0>,<m1>,<m2>,<m3>,<m4>,<m5>` option.
 
 ## 8. SRAM search — negative result
 

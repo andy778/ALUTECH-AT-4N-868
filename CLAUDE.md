@@ -17,7 +17,7 @@ Full protocol write-up, frame layout, and usage: [README.md](README.md).
 ## Key Files
 
 - **C rtl_433 decoder NOT vendored here.** Lives in a fork
-  (`andy778/rtl_433`, `src/devices/alutech_at_4n.c`, commit `5f0a1d6`),
+  (`andy778/rtl_433`, `src/devices/alutech_at_4n.c`, commit `84c2bed`),
   headed upstream. Do not re-add a copy — link to the fork.
 - **`docs/firmware-extraction.md`** — dumping PY32 firmware over SWD (JP1),
   own hardware only.
@@ -33,11 +33,11 @@ Full protocol write-up, frame layout, and usage: [README.md](README.md).
 
 Build from the `andy778/rtl_433` fork (device already declared in
 `include/rtl_433_devices.h`, `src/CMakeLists.txt`/`Makefile.am`). Registers
-as protocol **321**.
+as protocol **322** (positional in the device list — confirm with `rtl_433 -R`).
 
 ```bash
-rtl_433 -f 868.35M -s 1024k -R 321                          # encrypted only
-rtl_433 -f 868.35M -s 1024k -R 321:<m0>,...,<m5>             # + serial/button/counter
+rtl_433 -f 868.35M -s 1024k -R 322                          # encrypted only
+rtl_433 -f 868.35M -s 1024k -R 322:<m0>,...,<m5>             # + serial/button/counter
 ```
 
 Flex-test without building — keep `gap_limit` below the ~4150 µs gap:

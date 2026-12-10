@@ -30,7 +30,7 @@ Reverse engineering a garage door remote key fob.
 ## Steps
 - [x] Decode the protocol
 - [ ] Decode sampling rates with [I/Q Spectrogram & Pulsedata](https://triq.org/pdv3/)
-- [x] Create a C rtl_433 decoder — done in the [fork](https://github.com/andy778/rtl_433/blob/master/src/devices/alutech_at_4n.c)
+- [x] Create a C rtl_433 decoder — done in the [fork](https://github.com/andy778/rtl_433/blob/feat-alutech-at-4n/src/devices/alutech_at_4n.c)
 - [ ] Add samples to [rtl_433 tests](https://github.com/merbanan/rtl_433_tests)
 - [ ] Submit the decoder upstream to [rtl_433 devices](https://github.com/merbanan/rtl_433/tree/master/src/devices)
 - [x] Attempt firmware extraction over SWD — RDP confirmed enabled, blocked
@@ -102,10 +102,10 @@ Decoded frame (after decryption), per Flipper source:
 ## rtl_433 decoder
 
 Maintained in the rtl_433 fork —
-[`src/devices/alutech_at_4n.c`](https://github.com/andy778/rtl_433/blob/master/src/devices/alutech_at_4n.c)
-([commit `5f0a1d6`](https://github.com/andy778/rtl_433/commit/5f0a1d6cedf5a73256d8e7e582e52790eb35f7bb)),
+[`src/devices/alutech_at_4n.c`](https://github.com/andy778/rtl_433/blob/feat-alutech-at-4n/src/devices/alutech_at_4n.c)
+([commit `84c2bed`](https://github.com/andy778/rtl_433/commit/84c2bed8a52770356115cf6e8ec8573fe4d756c5)),
 headed upstream. Not vendored here, to avoid drift. Registers as
-protocol **321**.
+protocol **322** (positional in the device list — confirm with `rtl_433 -R`).
 
 ### Frame format
 
@@ -124,7 +124,7 @@ No secret needed for CRC validation + encrypted `code` output. Code changes
 per press — good for presence detection, not for cloning.
 
 ```
-rtl_433 -f 868.35M -s 1024k -R 321
+rtl_433 -f 868.35M -s 1024k -R 322
 ```
 
 ```
@@ -140,7 +140,7 @@ decrypted by its secure-enclave key. Not brute-forceable (~128-bit
 keyspace). No key embedded in rtl_433 — supply at runtime:
 
 ```
-rtl_433 -f 868.35M -s 1024k -R 321:<m0>,<m1>,<m2>,<m3>,<m4>,<m5>
+rtl_433 -f 868.35M -s 1024k -R 322:<m0>,<m1>,<m2>,<m3>,<m4>,<m5>
 ```
 
 * Six 32-bit hex values, keystore order, any non-hex separator.

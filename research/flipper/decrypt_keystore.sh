@@ -12,7 +12,7 @@
 #   KEY_HEX = 32 hex characters (16-byte AES-128 key)
 #
 # On success the 32-byte plaintext contains the six 32-bit constants used by the
-# rtl_433 decoder:  -R 321:<m0>,<m1>,<m2>,<m3>,<m4>,<m5>
+# rtl_433 decoder:  -R 322:<m0>,<m1>,<m2>,<m3>,<m4>,<m5>
 #
 set -euo pipefail
 
@@ -63,8 +63,8 @@ tr ',' '\n' <<< "$params"
 
 echo
 echo "rtl_433 parameter string:"
-echo "  -R 321:${params}"
+echo "  -R 322:${params}"
 
 echo
 echo "Ready-to-run example:"
-echo "  rtl_433 -f 868.35M -s 1024k -R 321:${params}"
+echo "  rtl_433 -f 868.35M -s 1024k -R 322:${params}"
