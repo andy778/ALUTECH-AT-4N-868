@@ -21,6 +21,10 @@ Full protocol write-up, frame layout, and usage: [README.md](README.md).
   headed upstream. Do not re-add a copy — link to the fork.
 - **`docs/firmware-extraction.md`** — dumping PY32 firmware over SWD (JP1),
   own hardware only.
+- **`research/flipper/sub2ook.py`** — converts Flipper SubGhz RAW (`.sub`)
+  captures to rtl_433 OOK text for decoder testing without an SDR:
+  `python3 research/flipper/sub2ook.py in.sub out.ook`, then
+  `rtl_433 -r ook:out.ook -R 322`.
 - **`alutech.conf`** — early flex-decoder experiment, superseded by the C
   decoder, may not match verified parameters.
 - **`urh_alutech.complex16s`**, **`g012_868M_1000k.cu8`**,
