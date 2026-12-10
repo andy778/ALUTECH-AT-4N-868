@@ -21,8 +21,6 @@ Full protocol write-up, frame layout, and usage: [README.md](README.md).
   headed upstream. Do not re-add a copy — link to the fork.
 - **`docs/firmware-extraction.md`** — dumping PY32 firmware over SWD (JP1),
   own hardware only.
-- **`research/flipper/`** — public AES-encrypted Flipper keystore + decrypt
-  helper (needs the AES key, not included).
 - **`alutech.conf`** — early flex-decoder experiment, superseded by the C
   decoder, may not match verified parameters.
 - **`urh_alutech.complex16s`**, **`g012_868M_1000k.cu8`**,
@@ -50,15 +48,6 @@ rtl_433 -r g012_868M_1000k.cu8 -R 0 \
 ```
 
 URH: `urh urh_alutech.complex16s`
-
-## Security Boundary
-
-Help with: decoding/validating frames, dumping the **user's own** PY32
-firmware, generic crypto tooling, behavioral rolling-code analysis.
-
-Do **not** help extract Flipper's secure-enclave AES key or otherwise source
-the shared manufacturer magic constants — lets anyone clone arbitrary AT-4N
-remotes. User supplies constants they're entitled to (own hardware).
 
 ## Open TODOs
 
