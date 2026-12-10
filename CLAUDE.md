@@ -17,7 +17,7 @@ Full protocol write-up, frame layout, and usage: [README.md](README.md).
 ## Key Files
 
 - **C rtl_433 decoder NOT vendored here.** Lives in a fork
-  (`andy778/rtl_433`, `src/devices/alutech_at_4n.c`, commit `84c2bed`),
+  (`andy778/rtl_433`, `src/devices/alutech_at_4n.c`, commit `6323a64`),
   headed upstream. Do not re-add a copy — link to the fork.
 - **`docs/firmware-extraction.md`** — dumping PY32 firmware over SWD (JP1),
   own hardware only.

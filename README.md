@@ -103,7 +103,7 @@ Decoded frame (after decryption), per Flipper source:
 
 Maintained in the rtl_433 fork —
 [`src/devices/alutech_at_4n.c`](https://github.com/andy778/rtl_433/blob/feat-alutech-at-4n/src/devices/alutech_at_4n.c)
-([commit `84c2bed`](https://github.com/andy778/rtl_433/commit/84c2bed8a52770356115cf6e8ec8573fe4d756c5)),
+([commit `6323a64`](https://github.com/andy778/rtl_433/commit/6323a64ee92832590b2e1aa3eaeab595e1bd9537)),
 headed upstream. Not vendored here, to avoid drift. Registers as
 protocol **322** (positional in the device list — confirm with `rtl_433 -R`).
 
